@@ -28,7 +28,9 @@ function Analytics(){
       // OpenAI 广告转化像素(旧站 WPCode 里的原文)
       `window.oaiq=window.oaiq||function(){(window.oaiq.q=window.oaiq.q||[]).push(arguments)};` +
       `oaiq('init',{pixelId:'XUW55TSpfP5vV7RUmbuTfA'});oaiq('measure','page_viewed',{type:'contents'});` +
-      `var o=document.createElement('script');o.async=true;o.src='https://bzrcdn.openai.com/sdk/oaiq.min.js';document.head.appendChild(o);}`
+      `var o=document.createElement('script');o.async=true;o.src='https://bzrcdn.openai.com/sdk/oaiq.min.js';document.head.appendChild(o);` +
+      // Microsoft Clarity(项目 zo63um28c7,2026-12-05 加):与上面同一开关——只在配了 GA4 ID 的构建、非本地时加载
+      `(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zo63um28c7");}`
     }}/>
   </>;
 }

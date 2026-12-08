@@ -8,6 +8,11 @@ import { posts, byPath, params, fmtDate, withTz, related } from '@/lib/journal';
 type P = { params: Promise<{year:string;month:string;day:string;slug:string}> };
 const pathOf = (p:{year:string;month:string;day:string;slug:string}) => `/${p.year}/${p.month}/${p.day}/${p.slug}/`;
 export const dynamicParams = false;
+// 文章开头的动作条(2026-12-07 毛批,只加在 Google AI 回答里展示最多的 6 篇):AI 已经替读者答完了问题,
+// 这里给一件只有点进官网才能做的事(点单/订位/团餐)。名单来自 Search Console → Generative AI → PAGES(09-06~12-05)。
+const AI_TOP = new Set(['/2026/08/14/sushi-101-nigiri-vs-sashimi-vs-maki-explained/','/2026/06/18/tonkotsu-vs-shoyu-ramen-the-ultimate-broth-guide/',
+  '/2026/06/21/sushi-grade-fish-fresh-vs-frozen-truth-revealed/','/2026/08/28/history-of-ramen-from-chinese-noodles-to-japans-soul-food/',
+  '/2026/08/22/tonkotsu-vs-miso-vs-shoyu-ramen-the-broth-guide/','/2026/07/22/how-to-order-ramen-like-a-pro-beginners-guide/']);
 export function generateStaticParams(){ return posts.map(params); }
 
 export async function generateMetadata({params}:P): Promise<Metadata> {
@@ -33,6 +38,10 @@ export default async function JournalPost({params}:P){
     </section>
     <article className="container scene-page journal-article">
       {post.hero && <img className="journal-hero" src={post.hero.src} alt={post.hero.alt} width={post.hero.width} height={post.hero.height} />}
+      {AI_TOP.has(post.path) && <aside className="journal-act" aria-label="Order or reserve at Zen Ramen & Sushi">
+        <p>Hungry now? We&apos;re on West 36th Street, five minutes from Penn Station.</p>
+        <div className="journal-act-ctas"><a className="button button-red" href={site.order} data-cta="journal-top-order" target="_blank" rel="noopener noreferrer">ORDER PICKUP <Arrow /></a><a className="button button-dark" href={site.reserve} data-cta="journal-top-reserve" target="_blank" rel="noopener noreferrer">RESERVE A TABLE <Arrow /></a><Link className="text-link" href="/events-catering/" data-cta="journal-top-catering">PLAN YOUR EVENT <Arrow /></Link></div>
+      </aside>}
       <div className="scene-body journal-body" dangerouslySetInnerHTML={{__html:post.html}} />
       <aside className="journal-visit" aria-label="Visit Zen Ramen & Sushi">
         <h2>Taste it for yourself in Midtown</h2>

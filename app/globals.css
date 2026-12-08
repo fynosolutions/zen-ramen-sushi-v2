@@ -350,3 +350,7 @@ html,body{cursor:url(/cursor/zen-cat-v1.svg) 3 3,url(/cursor/zen-cat-v1.png) 3 3
 /* 打开手机菜单或相册大图时锁住背后页面滚动(iPhone 不认 overscroll-behavior,只能锁根元素);scrollbar-gutter 留住滚动条位置,Windows 电脑上页面不左右跳(2026-11-23) */
 @media(max-width:1000px){html:has(.navigation.mobile-open){overflow:hidden}}
 html:has(dialog.lightbox[open]){overflow:hidden;scrollbar-gutter:stable}
+
+/* 文章开头动作条(2026-12-07,只在 AI 展示最多的 6 篇) */
+.journal-act{max-width:760px;margin:0 0 32px;padding:16px 20px;border:1px solid var(--line);border-left:3px solid var(--red);background:#f7f6f0;display:flex;gap:14px 20px;align-items:center;flex-wrap:wrap}.journal-act p{margin:0;font-size:14px;line-height:1.6;color:#494a44;flex:1 1 260px}.journal-act-ctas{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+@media(max-width:650px){.journal-act{padding:12px 14px;gap:10px}.journal-act p{font-size:13px;flex-basis:100%}.journal-act-ctas{width:100%;gap:8px 10px}.journal-act-ctas .button{flex:1 1 0;min-height:44px;padding:10px 12px;gap:8px;font-size:11px;letter-spacing:.05em;white-space:nowrap;justify-content:space-between}.journal-act-ctas .text-link{font-size:12px}}

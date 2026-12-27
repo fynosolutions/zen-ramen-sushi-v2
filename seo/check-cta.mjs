@@ -104,12 +104,15 @@ try {
     await p.evaluate(()=>{ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a'); if(a) e.preventDefault();},true); });
     await p.click('.hero [data-cta="hero-reserve"]');   // 没装 gtag:不许报错
     ok(errs.length===0,'没有 gtag 时点击报错: '+errs.join(';'));
-    await p.evaluate(()=>{ window.__ev=[]; window.gtag=(...a)=>window.__ev.push(a); });
-    await p.click('.hero [data-cta="hero-order"]'); await p.click('.hero [data-cta="hero-call"]'); await p.click('.hero [data-cta="hero-directions"]');
+    await p.evaluate(()=>{ window.__ev=[]; window.gtag=(...a)=>window.__ev.push(a); window.__oa=[]; window.oaiq=(...a)=>window.__oa.push(a); });
+    await p.click('.hero [data-cta="hero-order"]'); await p.click('.hero [data-cta="hero-call"]'); await p.click('.hero [data-cta="hero-directions"]'); await p.click('.hero [data-cta="hero-reserve"]');
     const ev = await p.evaluate(()=>window.__ev);
     const has=(name,id)=>ev.some(e=>e[0]==='event'&&e[1]===name&&(!id||e[2]?.cta_id===id));
     ok(has('cta_click','hero_order'),'hero-order 没记 cta_click'); ok(has('click_to_call'),'点电话没记 click_to_call'); ok(has('get_directions'),'点导航没记 get_directions');
     ok(ev.every(e=>e[2]?.cta_location),'事件缺 cta_location');
+    const oa = await p.evaluate(()=>window.__oa);   // ChatGPT 广告像素:四个动作各一次,参数形状按官方文档
+    for (const n of ['order_click','click_to_call','get_directions','reserve_click']) ok(oa.filter(a=>a[0]==='measure'&&a[1]==='custom'&&a[2]?.type==='custom'&&a[3]?.custom_event_name===n).length===1,`ChatGPT 像素:${n} 应恰好记 1 次`);
+    ok(oa.filter(a=>a[1]==='lead_created'&&a[2]?.type==='customer_action').length===1,'ChatGPT 像素:lead_created 应恰好 1 次'); ok(oa.length===5,`ChatGPT 像素:应共 5 条,实际 ${oa.length}`);
     done('CTA-TRACKING');
   }
   if (mode === 'status') {

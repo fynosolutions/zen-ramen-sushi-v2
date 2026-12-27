@@ -104,6 +104,8 @@ try {
     await p.evaluate(()=>{ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a'); if(a) e.preventDefault();},true); });
     await p.click('.hero [data-cta="hero-reserve"]');   // 没装 gtag:不许报错
     ok(errs.length===0,'没有 gtag 时点击报错: '+errs.join(';'));
+    await p.goto(BASE+'/',{waitUntil:'networkidle'});   // 重开一次:线上有真像素,上一下点击已用掉「每次打开只记 1 次」的 lead_created
+    await p.evaluate(()=>{ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a'); if(a) e.preventDefault();},true); });
     await p.evaluate(()=>{ window.__ev=[]; window.gtag=(...a)=>window.__ev.push(a); window.__oa=[]; window.oaiq=(...a)=>window.__oa.push(a); });
     await p.click('.hero [data-cta="hero-order"]'); await p.click('.hero [data-cta="hero-call"]'); await p.click('.hero [data-cta="hero-directions"]'); await p.click('.hero [data-cta="hero-reserve"]');
     const ev = await p.evaluate(()=>window.__ev);

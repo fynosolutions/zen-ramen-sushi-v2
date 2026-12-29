@@ -62,12 +62,21 @@ npm run -s verify; echo "退出码 $?"
 ## 查不到的（汇报时照实说）
 
 - 这是模拟的手机，不是真 iPhone
-- Yelp 挡机器人；Happy Hour 在 Toast 里没有单独菜单，只查官网自己写的统一价
+- 打烊时跑，Uber Eats 只能认出是本店；停没停单要在 12:30–21:00 再单跑一次 `node seo/check-walk.mjs`（Uber、Yelp 都由主仓 `tools/site_truth.py` 去看）
+- Happy Hour 在 Toast 里没有单独菜单，只查官网自己写的统一价
 - 宴会菜单（Catering）、加料、大部分清酒、甜品在收银菜单里没有对应，没比价；文章正文里写的价格没查
-- 营业时间对的是写死在 `seo/check-walk.mjs` 的 `FACT`，不是现查 Google；店里改时间要两处一起改
+- 营业时间每次和 Google 一周七天对；店里改时间，网站和 `seo/check-walk.mjs` 的 `FACT` 一起改
 - 上线后：线上只跑一遍，`CTA_BASE=https://zenramensushiny.com node seo/check-walk.mjs`，别连跑（10-06 连跑触发过防护，全站 403 一小时）
 
+## 出现「没核实」时:先去看,不许原样交出去
+
+1. 单跑一次那条命令;多半是对方临时没应答
+2. 还不行,用 Orca 浏览器(skill `orca-browser`)自己打开那一页,截图存进证据文件夹。Uber Eats 在 Orca 里也要人机验证,这家店我们没有 Uber 商家后台,只能过一会儿再跑
+3. 两条路都看不到,才写「核实不了」,并写清试过哪两条、差哪一步
+
 ## 出毛病时
+
+- 「营业时间 | … 和 Google 商家页对不上」:先问店里哪个对,再改
 
 - 「正本没能现读」：Toast 登录过期。7 天内会用上次的价并写明日期。重新登录用 skill `orca-browser`，再单跑 `node ~/Desktop/CC-Max-2026/restaurant/zen-024-verify/read_toast.mjs`（只读）
 - 「在 Toast 里找不到同名的菜」：先去看 Toast 是改名还是下架。改名加进 `seo/check-prices.mjs` 的 `ALIAS`；真没有才放 `NO_POS`

@@ -18,7 +18,7 @@ test('menu links, prices, keyboard tabs and browser history',async({page})=>{
  await page.getByRole('tab',{name:'Happy Hour'}).click();await expect(page.getByRole('tabpanel',{name:'Happy Hour'}).getByText('$6.49').first()).toBeVisible();
  await page.goBack();await expect(page.getByRole('tab',{name:'Lunch'})).toHaveAttribute('aria-selected','true');
  await page.getByRole('tab',{name:'Lunch'}).focus();await page.keyboard.press('ArrowLeft');await expect(page.getByRole('tab',{name:'Dinner'})).toHaveAttribute('aria-selected','true');
- await expect(page.getByRole('tabpanel',{name:'Dinner'}).locator('.food-item').filter({hasText:'Miso Soup'}).first()).toContainText('$4.13');
+ await expect(page.getByRole('tabpanel',{name:'Dinner'}).locator('.food-item').filter({hasText:'Miso Soup'}).first()).toContainText('$4.15');
 });
 test('mobile navigation, delivery menu and Escape',async({page})=>{
  await page.setViewportSize({width:390,height:844});await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/');

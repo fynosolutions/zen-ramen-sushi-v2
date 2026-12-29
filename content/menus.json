@@ -26,8 +26,8 @@
           {
             "id": "dinner-0-1",
             "name": "Reg. Edamame",
-            "cashCents": 899,
-            "cardCents": 935,
+            "cashCents": 649,
+            "cardCents": 649,
             "description": "Steamed young soy bean with sea salt.",
             "source": {
               "file": "ZEN NOODLE DINNER MENU-01.pdf",
@@ -239,8 +239,8 @@
           {
             "id": "dinner-1-0",
             "name": "Cucumbers Salad",
-            "cashCents": 699,
-            "cardCents": 727,
+            "cashCents": 649,
+            "cardCents": 649,
             "description": "Marinated cucumbers in wasabi yuzu sauce.",
             "source": {
               "file": "ZEN NOODLE DINNER MENU-01.pdf",
@@ -251,8 +251,8 @@
           {
             "id": "dinner-1-1",
             "name": "Seaweed Salad",
-            "cashCents": 899,
-            "cardCents": 935,
+            "cashCents": 649,
+            "cardCents": 649,
             "description": "Green Japanese seaweed with sesame seeds.",
             "source": {
               "file": "ZEN NOODLE DINNER MENU-01.pdf",
@@ -287,8 +287,8 @@
           {
             "id": "dinner-1-4",
             "name": "Kani Salad",
-            "cashCents": 899,
-            "cardCents": 935,
+            "cashCents": 649,
+            "cardCents": 649,
             "description": "Japanese crab stick, cucumber, Kewpie mayo, sesame seeds.",
             "source": {
               "file": "ZEN NOODLE DINNER MENU-01.pdf",
@@ -348,7 +348,7 @@
             "id": "dinner-1-9",
             "name": "Spicy Rice",
             "cashCents": 1299,
-            "cardCents": 1351,
+            "cardCents": 1299,
             "description": "Spicy tuna topped with jalapeño, eel sauce and spicy mayo.",
             "source": {
               "file": "旧站 WordPress 菜单后台 zrm_menu_item (2026-10-10 对照补齐)",
@@ -367,7 +367,7 @@
             "id": "dinner-2-0",
             "name": "Miso Soup",
             "cashCents": 399,
-            "cardCents": 413,
+            "cardCents": 415,
             "description": "",
             "source": {
               "file": "ZEN NOODLE DINNER MENU-01.pdf",
@@ -742,7 +742,7 @@
           {
             "id": "dinner-4-19",
             "name": "Spider Roll",
-            "cashCents": 1699,
+            "cashCents": 1899,
             "cardCents": 1767,
             "description": "Soft shell crab, cucumber, avocado, tobiko.",
             "source": {
@@ -826,8 +826,8 @@
           {
             "id": "dinner-4-26",
             "name": "Yellow Tail Scallion Roll",
-            "cashCents": 749,
-            "cardCents": 779,
+            "cashCents": 849,
+            "cardCents": 883,
             "description": "",
             "source": {
               "file": "ZEN NOODLE DINNER MENU-01.pdf",
@@ -838,8 +838,8 @@
           {
             "id": "dinner-4-27",
             "name": "Yellowtail Jalapeno Roll",
-            "cashCents": 749,
-            "cardCents": 779,
+            "cashCents": 849,
+            "cardCents": 883,
             "description": "",
             "source": {
               "file": "ZEN NOODLE DINNER MENU-01.pdf",
@@ -1406,7 +1406,7 @@
             "id": "dinner-7-2",
             "name": "Sushi & Sashimi Omakase",
             "cashCents": 4999,
-            "cardCents": 5198,
+            "cardCents": 5199,
             "description": "4 pieces sushi, 8 pieces sashimi & 1 spicy tuna roll.",
             "source": {
               "file": "ZEN NOODLE DINNER MENU-01.pdf",
@@ -1545,7 +1545,7 @@
             "id": "dinner-8-4",
             "name": "Bluefin Tuna (1 pc)",
             "cashCents": 599,
-            "cardCents": 623,
+            "cardCents": 599,
             "description": "",
             "source": {
               "file": "ZEN NOODLE DINNER MENU-01.pdf",
@@ -1792,8 +1792,8 @@
           {
             "id": "dinner-10-3",
             "name": "D. Sashimi (7 pcs)",
-            "cashCents": 2499,
-            "cardCents": 2599,
+            "cashCents": 1999,
+            "cardCents": 2079,
             "description": "",
             "source": {
               "file": "ZEN NOODLE DINNER MENU-01.pdf",
@@ -2778,7 +2778,7 @@
               "page": 8
             },
             "reviewStatus": "visually-transcribed",
-            "listedCents": 1600
+            "listedCents": 1900
           }
         ]
       },
@@ -3305,8 +3305,8 @@
           {
             "id": "dinner-20-0",
             "name": "Calpico Soft Drink",
-            "cashCents": 600,
-            "cardCents": 624,
+            "cashCents": 624,
+            "cardCents": 649,
             "description": "White Peach / Lychee / Mango.",
             "source": {
               "file": "ZEN NOODLE DINNER MENU-01.pdf",
@@ -3690,7 +3690,7 @@
             "id": "lunch-2-1",
             "name": "B. Teriyaki Salmon",
             "cashCents": 1499,
-            "cardCents": 1563,
+            "cardCents": 1559,
             "description": "",
             "source": {
               "file": "ZEN NOODLE Lunch II takeout-2023-04-01.pdf",
@@ -3726,7 +3726,7 @@
             "id": "lunch-2-4",
             "name": "E. Chicken Katsu",
             "cashCents": 1399,
-            "cardCents": 1459,
+            "cardCents": 1455,
             "description": "",
             "source": {
               "file": "ZEN NOODLE Lunch II takeout-2023-04-01.pdf",
@@ -3738,7 +3738,7 @@
             "id": "lunch-2-5",
             "name": "F. Poke Katsu",
             "cashCents": 1399,
-            "cardCents": 1459,
+            "cardCents": 1455,
             "description": "",
             "source": {
               "file": "ZEN NOODLE Lunch II takeout-2023-04-01.pdf",
@@ -3762,7 +3762,7 @@
             "id": "lunch-2-7",
             "name": "H. Vegetable Tempura",
             "cashCents": 1399,
-            "cardCents": 1459,
+            "cardCents": 1455,
             "description": "",
             "source": {
               "file": "ZEN NOODLE Lunch II takeout-2023-04-01.pdf",
@@ -4132,7 +4132,7 @@
               "page": 1
             },
             "reviewStatus": "visually-transcribed",
-            "listedCents": 1600
+            "listedCents": 1900
           }
         ]
       },
@@ -4659,8 +4659,8 @@
           {
             "id": "lunch-japanese-drinks-0",
             "name": "Calpico Soft Drink",
-            "cashCents": 600,
-            "cardCents": 624,
+            "cashCents": 624,
+            "cardCents": 649,
             "description": "White Peach / Lychee / Mango.",
             "source": {
               "file": "ZEN NOODLE Lunch II takeout-2023-04-01.pdf",
@@ -5521,7 +5521,7 @@
               "page": 1
             },
             "reviewStatus": "visually-transcribed",
-            "listedCents": 1600
+            "listedCents": 1900
           }
         ]
       },
@@ -6037,8 +6037,8 @@
           {
             "id": "happy-hour-japanese-drinks-0",
             "name": "Calpico Soft Drink",
-            "cashCents": 600,
-            "cardCents": 624,
+            "cashCents": 624,
+            "cardCents": 649,
             "description": "White Peach / Lychee / Mango.",
             "source": {
               "file": "zen noodle happy hour menu final print-02.pdf",

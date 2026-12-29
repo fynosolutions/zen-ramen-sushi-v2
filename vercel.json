@@ -4,6 +4,17 @@
   "buildCommand": "npm run build",
   "outputDirectory": "out",
   "trailingSlash": true,
+  "headers": [
+    {
+      "source": "/menus/:file(.*\\.pdf)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    }
+  ],
   "redirects": [
     {
       "source": "/zrm-menu/",

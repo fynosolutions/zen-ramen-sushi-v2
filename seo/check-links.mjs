@@ -75,7 +75,8 @@ try {
     if (/^https?:/.test(h)) { externals.add(h); ok(r.target==='_blank' && /noopener/.test(r.rel), `${r.page} 「${l}」外链没有 target=_blank + noopener`); }
     else if (!/^(mailto:|tel:|#)/.test(h)) internals.add(h.split('#')[0]);
     if (r.inNav) { const m = h.match(/^#(\w[\w-]*)--[\w-]+$/); ok(!!m && (`panel-${m[1]}`===r.panel), `${r.page} 分类导航「${l}」指向 ${h},但它在 ${r.panel||'?'} 里(菜单页签对不上)`); continue; }
-    if (r.panel && /^VIEW ORIGINAL PDF|^View the original/i.test(l)) { ok(h===`/menus/${r.panel.replace('panel-','')}.pdf`, `${r.page} 「${l}」在 ${r.panel} 里却指向 ${h}`); continue; }
+    // 2026-12-28 毛定:旧纸质菜单 PDF 是旧价,全站不许有链接指向它。店里给新 PDF、价格过了 verify 再放回,放回时把这条改回「页签对应自己的 PDF」
+    if (/^\/menus\/.*\.pdf/i.test(h) || /original pdf|^view the original/i.test(l)) { ok(false, `${r.page} 「${l}」又指向旧价的 PDF 菜单 ${h}`); continue; }
     if (journal.has(h)) { ok(l.includes(journal.get(h)), `${r.page} 文章链接文字「${l.slice(0,50)}」与去向 ${h} 的标题不符`); continue; }
     const rule = RULES.find(([re]) => re.test(l));
     if (!rule) { unmatched.add(`${l} → ${h}`); continue; }

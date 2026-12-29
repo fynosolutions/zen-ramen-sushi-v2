@@ -58,7 +58,7 @@ const b = await chromium.launch(); const skipIntro = c => c.addInitScript(()=>{t
 const seen = new Map(), anchors = [];
 try {
   // ── A. 清点所有链接(电脑+手机;下拉与手机导航都展开)并按「文字→去向」规则判定 ──
-  for (const [dn,opt] of [['desktop',{viewport:{width:1440,height:900}}],['phone',{...devices['iPhone 13']}]]) {
+  await Promise.all([['desktop',{viewport:{width:1440,height:900}}],['phone',{...devices['iPhone 13']}]].map(async ([dn,opt]) => {
     const ctx = await b.newContext(opt); await skipIntro(ctx); const p = await ctx.newPage();
     for (const path of paths) {
       await p.goto(BASE+path,{waitUntil:'networkidle'}); await p.waitForTimeout(250);
@@ -68,7 +68,7 @@ try {
       for (const r of rows) anchors.push({...r,page:path,vp:dn});
     }
     await ctx.close();
-  }
+  }));
   const bad = new Set(); const unmatched = new Set(); const externals = new Set(); const internals = new Set();
   for (const r of anchors) {
     const h = r.href, l = label(r);
@@ -93,7 +93,8 @@ try {
   // ── C. 带 # 的链接真的落在对的菜单页签/区块;页内锚点存在 ──
   { const ctx = await b.newContext({viewport:{width:1440,height:900}}); await skipIntro(ctx); const p = await ctx.newPage();
     const menuHashes = [...new Set(anchors.map(a=>a.href).filter(h=>/^\/menu\/#|^#(dinner|lunch|happy-hour)/.test(h)).map(h=>h.replace(/^\/menu\//,'')))].concat(['#dinner','#lunch','#happy-hour']);
-    for (const hash of [...new Set(menuHashes)]) {
+    const queue = [...new Set(menuHashes)];
+    await Promise.all(Array.from({length:6}, async () => { const p = await ctx.newPage(); for (let hash; (hash = queue.shift());) {
       await p.goto('about:blank'); await p.goto(BASE+'/menu/'+hash,{waitUntil:'networkidle'}); await p.waitForTimeout(500);   // 先回空白页,保证是「整页重新打开」而不是同页换锚点
       const want = hash.slice(1).split('--')[0];
       const st = await p.evaluate((hash)=>{ const sel=[...document.querySelectorAll('[role=tab][aria-selected=true]')].map(e=>e.id); const el=document.getElementById(hash.slice(1)); const panel=[...document.querySelectorAll('[role=tabpanel]')].find(x=>!x.hidden)?.id; const r=el?.getBoundingClientRect(); return {sel,panel,exists:!!el,visible:!!r&&r.width>0&&r.height>0}; }, hash);
@@ -101,7 +102,7 @@ try {
       if (hash.includes('--')) { ok(st.exists && st.visible, `/menu/${hash} 对应的菜单区块不存在或看不见`);
         await p.waitForTimeout(400); const pos = await p.evaluate((hash)=>{const r=document.getElementById(hash.slice(1)).getBoundingClientRect();return {top:Math.round(r.top),vh:innerHeight};}, hash);
         ok(pos.top>-40 && pos.top<pos.vh*0.55, `/menu/${hash} 打开后落点不对:目标区块顶部在 ${pos.top}px(视口高 ${pos.vh}px),用户看到的不是它`); }
-    }
+    } await p.close(); }));
     await p.goto('about:blank'); await p.goto(BASE+'/menu/#dinner',{waitUntil:'networkidle'}); await p.evaluate(()=>{location.hash='lunch--bento-box';}); await p.waitForTimeout(1200);
     { const st = await p.evaluate(()=>({sel:[...document.querySelectorAll('[role=tab][aria-selected=true]')].map(e=>e.id).join(),top:Math.round(document.getElementById('lunch--bento-box').getBoundingClientRect().top),vh:innerHeight}));
       ok(st.sel==='tab-lunch' && st.top>-40 && st.top<st.vh*0.55, `同页从 Dinner 换到 #lunch--bento-box:页签 ${st.sel},区块顶部 ${st.top}px(应落在视口内)`); }

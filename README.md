@@ -59,7 +59,7 @@ Google Maps 按需加载。初始街区示意是原创、明确标注不按比�
 | 门店地址、电话、时区、营业时间、预约与外卖链接 | `content/site.ts` |
 | 常用英文文案 | `content/site.ts` 中 `copy`；About 完整段落在 `app/about/page.tsx` |
 | 菜品与双价格 | 编辑 `scripts/build-menu-data.py` 中对应源数据，运行 `python scripts/build-menu-data.py` 生成 `content/menus.json`，再构建 |
-| 原菜单 PDF | 替换 `public/menus/dinner.pdf`、`lunch.pdf`、`happy-hour.pdf`；同步转录数据 |
+| 原菜单 PDF | 替换 `public/menus/dinner.pdf`、`lunch.pdf`、`happy-hour.pdf`；同步转录数据。2026-12-28 起页面上没有按钮指向它们（里面是旧价），换新版、价格过了 `npm run verify` 再放回 |
 | 图片 | `public/images/`；组件中的引用与 `content/media.ts`；来源记录在 `docs/research/downloaded-media.json` |
 | 视频 | 将经过确认的 MP4 / poster 放入 `public/video/`，在 `content/media.ts` 将 `galleryVideo` 从 null 改成 `{src, poster, title}` |
 | Logo | `public/brand/logo.jpg`；原文件保持不变 |

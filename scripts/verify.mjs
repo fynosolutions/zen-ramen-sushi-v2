@@ -28,7 +28,7 @@ const issues = []; for (const r of res) if (r.code) { const l = r.o.split('\n').
 // 打包文件名每次构建都会变,比较前去掉
 const key = s => s.replace(/_next\/static\/[^)\s]+/g,'_next/…'); const K = new Set(known.map(k=>key(k.issue))), fresh = issues.filter(i=>!K.has(key(i))), old = issues.filter(i=>K.has(key(i))), I = new Set(issues.map(key)), gone = known.filter(k=>!I.has(key(k.issue)));
 fs.mkdirSync(EV,{recursive:true}); fs.writeFileSync(path.join(EV,'完整输出.txt'),log.join('\n\n'));
-for (const r of res) console.log(`${r.code?'✗':'✓'} ${r.name}(${r.s}s)${(r.o.match(/^  .*(正本|官网读到|看了|链接 ).*$/gm)||[]).map(x=>'\n   '+x.trim()).join('')}`);
+for (const r of res) console.log(`${r.code?'✗':'✓'} ${r.name}(${r.s}s)${(r.o.match(/^  .*(正本|官网读到|看了|链接 |本店|Google|没核实).*$/gm)||[]).map(x=>'\n   '+x.trim()).join('')}`);
 if (fresh.length) console.log(`\n新问题 ${fresh.length} 个:\n - ${fresh.join('\n - ')}`);
 if (old.length) console.log(`\n登记过、等人定的 ${old.length} 个(明细 known.json):${Object.entries(old.reduce((a,i)=>{const w=known.find(k=>key(k.issue)===key(i)).wait;a[w]=(a[w]||0)+1;return a;},{})).map(([w,n])=>`${w} ${n}`).join(' · ')}`);
 if (gone.length) console.log(`\n已经不再出现、可以从 known.json 删掉的 ${gone.length} 个:\n - ${gone.map(k=>k.issue).join('\n - ')}`);

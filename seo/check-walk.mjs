@@ -1,6 +1,6 @@
 // 像客人一样走一遍(2026-12-28):①每页 × 4 种屏幕:破图、横向溢出、404 ②手机和电脑各走一趟主要路径并截图、录屏:首页→菜单→点单→订位→地址电话营业时间 ③外部按钮真的点到店家那一页。
 // 用法: node seo/check-walk.mjs   (CTA_BASE=网址 测线上;EVIDENCE=目录 存截图和录屏,不给就只查不存)
-import {spawn} from 'child_process'; import fs from 'fs'; import path from 'path'; import {chromium, webkit, devices} from 'playwright';
+import {spawn} from 'child_process'; import fs from 'fs'; import os from 'os'; import path from 'path'; import {chromium, webkit, devices} from 'playwright';
 import {site} from '../content/site.ts';
 // 第二份事实:故意不从 content/site.ts 读,改错那边这里会红。店里真改了营业时间/电话,两边一起改
 const FACT = {phone:'(646) 870-7509', tel:'tel:+16468707509', address:/150 W 36th St[\s\S]{0,12}New York, NY 10018/, hours:[['Monday – Wednesday','11:30 AM – 11:00 PM'],['Thursday – Friday','11:30 AM – 12:00 AM'],['Saturday','12:00 PM – 12:00 AM'],['Sunday','12:00 PM – 11:00 PM']]};
@@ -45,11 +45,17 @@ const walk = async ([tag,eng,opt]) => { const c = await ctxOf(eng,{...opt,...(EV
     const rows = await card.locator('.hours>div').evaluateAll(d=>d.map(x=>[...x.children].map(s=>s.textContent.trim()))); ok(JSON.stringify(rows)===JSON.stringify(FACT.hours),`走查 | ${tag} 营业时间和记录不一致:${JSON.stringify(rows)}`); });
   const v = p.video(); await c.close(); if (EV && v) await v.saveAs(path.join(EV,`${tag}-录屏.webm`)); };
 
-// ── ③ 其余外部按钮:真浏览器打开,标题要是这家店。403 = 对方挡机器人,记成没核实,不算过也不算坏 ──
-const EXT = [['Google 地图',site.reviews],['导航',site.directions],['Uber Eats',site.delivery[1].href],['DoorDash',site.delivery[2].href],['Grubhub',site.delivery[3].href],['Instagram','https://www.instagram.com/zenramen_sushi/'],['Yelp',site.yelp]]; let extOk = 0;
-const ext = async ([n,u]) => { const c = await cr.newContext({userAgent:UA}), p = await c.newPage(); try { const r = await p.goto(u,{waitUntil:'domcontentloaded',timeout:25000}); await p.waitForFunction(()=>/zen ramen/i.test(document.title),null,{timeout:8000}).catch(()=>{}); const s = r.status(), t = await p.title(); if (/zen ramen/i.test(t) && s<400) extOk++; else if ([401,403,429].includes(s)) warn.push(`${n} 挡机器人(${s}),没核实`); else fail.push(`外链 | ${n} 打开不是本店(${s}「${t}」):${u}`); } catch(e) { fail.push(`外链 | ${n} 打不开:${e.message.split('\n')[0]}`); } await c.close(); };
-try { await Promise.all([...SCREENS.map(sweep),walk(['手机',wk,devices['iPhone 13']]),walk(['电脑',cr,{viewport:{width:1440,height:900},userAgent:UA}]),...EXT.map(ext)]); }
+// ── ③ 其余外部按钮:真浏览器打开,标题要是这家店。Yelp 每次都挡、Uber Eats 要看停没停单,这两个直接交给 truth;别的临时被挡也换它再看一次,两条路都不通才记「没核实」 ──
+// 挡机器人的页面和 Google 一周营业时间:交给主仓的 site_truth.py 去看(先走数据接口,不通再开 Orca 浏览器)。只读,只在这台 Mac 上有;没跑起来就整批记「没核实」
+const truth = q => new Promise(res => { let o = ''; const c = spawn('python3',[process.env.SITE_TRUTH||path.join(os.homedir(),'Desktop/CC-Max-2026/tools/site_truth.py')],{stdio:['pipe','pipe','ignore']}), k = setTimeout(()=>c.kill(),150000); c.on('error',()=>{}); c.stdin.on('error',()=>{}); c.stdout.on('data',d=>o+=d);
+  c.on('close',()=>{ clearTimeout(k); try { res(JSON.parse(o)); } catch { res({ok:[],note:[],fail:[],unread:[...(q.pages||[]).map(p=>p[0]),...(q.google||[]).map(g=>g.name+' Google 一周营业时间')].map(n=>n+'(site_truth.py 没跑起来)')}); } }); c.stdin.end(JSON.stringify(q)); });
+const EXT = [['Google 地图',site.reviews],['导航',site.directions],['DoorDash',site.delivery[2].href],['Grubhub',site.delivery[3].href],['Instagram','https://www.instagram.com/zenramen_sushi/']]; let extOk = 0; const again = [], seen = [], row = (n,u) => [n,u,'zen ramen','150 W\\.? 36th'];
+const told = async q => { const t = await truth(q); extOk += t.ok.length; seen.push(...t.ok,...t.note); fail.push(...t.fail); warn.push(...t.unread.map(x=>'没核实:'+x)); };
+// 营业时间和 Google 商家页对,一周七天逐天比
+const H = ([,t]) => t.replace(/:00/g,'').replace(' – ','–'), W = FACT.hours.map(H), outside = () => told({pages:[row('Uber Eats',site.delivery[1].href),row('Yelp',site.yelp)],google:[{name:'Zen',q:'Zen Ramen & Sushi',ll:'40.7519,-73.9888',addr:'150 W 36th',hours:[W[0],W[0],W[0],W[1],W[1],W[2],W[3]]}]});
+const ext = async ([n,u]) => { const c = await cr.newContext({userAgent:UA}), p = await c.newPage(); try { const r = await p.goto(u,{waitUntil:'domcontentloaded',timeout:25000}); await p.waitForFunction(()=>/zen ramen/i.test(document.title),null,{timeout:8000}).catch(()=>{}); const s = r.status(), t = await p.title(); if (/zen ramen/i.test(t) && s<400) extOk++; else if ([401,403,429].includes(s)) (['DoorDash','Grubhub'].includes(n) ? again.push(row(n,u)) : warn.push(`没核实:${n} 挡机器人(${s})`)); else fail.push(`外链 | ${n} 打开不是本店(${s}「${t}」):${u}`); } catch(e) { fail.push(`外链 | ${n} 打不开:${e.message.split('\n')[0]}`); } await c.close(); };
+try { await Promise.all([...SCREENS.map(sweep),walk(['手机',wk,devices['iPhone 13']]),walk(['电脑',cr,{viewport:{width:1440,height:900},userAgent:UA}]),...EXT.map(ext),outside()]); if (again.length) await told({pages:again}); }
 catch(e) { fail.push('走查 | 脚本中断:'+e.message.split('\n')[0]); } finally { await cr.close(); await wk.close(); srv.kill(); if (EV) fs.rmSync(path.join(EV,'_v'),{recursive:true,force:true}); }
 ok(visited===PAGES.length*4,`页面 | 只看了 ${visited} 次,应该是 ${PAGES.length*4} 次`);
-console.log(`  看了 ${PAGES.length} 页 × 4 种屏幕、图 ${imgs} 张次;手机和电脑各走一趟;外部按钮核实 ${extOk+2} 个${warn.length?' · ⚠️ '+warn.join(' · '):''}`);
+console.log(`  看了 ${PAGES.length} 页 × 4 种屏幕、图 ${imgs} 张次;手机和电脑各走一趟;外部按钮核实 ${extOk+2} 个${warn.length?' · ⚠️ '+warn.join(' · '):''}${seen.map(x=>'\n  '+x).join('')}`);
 console.log(fail.length ? `WALK FAIL x${fail.length}:\n - ${[...new Set(fail)].join('\n - ')}` : 'WALK PASS'); process.exit(fail.length?1:0);

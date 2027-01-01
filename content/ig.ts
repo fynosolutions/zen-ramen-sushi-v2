@@ -6,7 +6,7 @@ const url = (id:string) => `https://www.instagram.com/zenramen_sushi/reel/${id}/
 export const igReels: Reel[] = [
  {id:'Daj3bH6STR5', href:url('Daj3bH6STR5'), plays:48700, label:'Authentic flavors in Midtown'},
  // 2026-12-05 @foods.by.em 与店号联名发布,画面和文案都写 4–8 PM。原来那条(@spinx17, DdUV4GCNxwU)的 IG 文案写周末 12 PM 开始,2027-01-01 换下。
- {id:'DglgUhSNQGr', href:url('DglgUhSNQGr'), label:'Happy hour sushi · $6.49 · 4–8 PM daily'},
+ {id:'DglgUhSNQGr', href:url('DglgUhSNQGr'), label:'$6.49 happy hour · 4–8 PM daily'},
  {id:'DdK0af1Nzf_', href:url('DdK0af1Nzf_'), plays:2671,  label:'Ramen + free fruit tea'},
 ];
 
